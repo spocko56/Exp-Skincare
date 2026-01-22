@@ -1,0 +1,17 @@
+{
+  "name": "Exp Skincare",
+  "short_name": "Exp Skin",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#E6E6FA",
+  "theme_color": "#E6E6FA",
+  "description": "Track skincare expenses and longevity.",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

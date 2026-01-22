@@ -1,0 +1,130 @@
+:root {
+  --bg-color: #F3E5F5;
+  --card-bg: #FFFFFF;
+  --primary: #CE93D8;
+  --text-dark: #4A148C;
+  --bubbly-font: 'Fredoka One', cursive;
+  --body-font: 'Quicksand', sans-serif;
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg-color);
+  font-family: var(--body-font);
+  color: var(--text-dark);
+}
+
+.app-container {
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 15px;
+  min-height: 100vh;
+}
+
+/* Splash Screen */
+.splash {
+  position: fixed;
+  top: 0; left: 0; width: 100%; height: 100%;
+  background-color: var(--bg-color);
+  display: flex; flex-direction: column;
+  justify-content: center; align-items: center;
+  z-index: 1000;
+  animation: fadeOut 0.5s ease-out 2.5s forwards;
+}
+.splash h1 { font-family: var(--bubbly-font); font-size: 3rem; color: var(--primary); margin-top: 20px; }
+.emoji-icon { font-size: 5rem; animation: bounce 2s infinite; }
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-20px); }
+}
+@keyframes fadeOut { to { opacity: 0; visibility: hidden; } }
+
+/* Main UI */
+h1.title { font-family: var(--bubbly-font); text-align: center; color: var(--text-dark); margin-bottom: 10px;}
+
+/* COMPACT HORIZONTAL FORM */
+.input-group {
+  background: var(--card-bg);
+  padding: 10px;
+  border-radius: 15px;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+  display: flex;
+  flex-wrap: wrap; /* Allows wrapping on tiny screens */
+  gap: 8px;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 20px;
+  position: sticky; /* Keeps form visible */
+  top: 10px;
+  z-index: 10;
+}
+
+/* Inputs share space equally but stay readable */
+.input-group input, .input-group select {
+  padding: 8px;
+  border-radius: 8px;
+  border: 1px solid #E1BEE7;
+  font-family: var(--body-font);
+  flex: 1 1 100px; /* Grow to fill, base width 100px */
+  font-size: 0.9rem;
+}
+
+/* Specific styling for date inputs to keep them manageable */
+.date-input {
+  max-width: 130px;
+}
+
+button.add-btn {
+  background-color: var(--primary);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+  padding: 10px 20px;
+  flex: 1 1 100%; /* On mobile, button takes full width of its row */
+}
+
+/* Product Cards */
+.product-card {
+  background: var(--card-bg);
+  padding: 12px;
+  border-radius: 12px;
+  margin-bottom: 10px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+  border-left: 5px solid var(--primary);
+  position: relative;
+}
+
+.card-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.product-info h3 { margin: 0; font-size: 1rem; }
+.tag { font-size: 0.75rem; background: #F3E5F5; padding: 2px 6px; border-radius: 6px; color: var(--text-dark); }
+.dates { font-size: 0.75rem; color: #888; margin-top: 4px; }
+.cost-display { text-align: right; font-weight: bold; color: var(--text-dark); font-size: 0.9rem;}
+.duration { font-size: 0.75rem; color: var(--primary); }
+
+/* Edit/Delete Actions */
+.card-actions {
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px dashed #eee;
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.icon-btn {
+  background: none;
+  border: none;
+  font-size: 1.1rem;
+  cursor: pointer;
+  padding: 5px;
+  border-radius: 5px;
+  transition: background 0.2s;
+}
+.icon-btn:hover { background-color: #f0f0f0; }
